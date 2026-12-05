@@ -1,0 +1,42 @@
+/* hiệu ứng toàn trang kiểu oryzo */
+
+.rv2 {
+    opacity:0;
+    transform:translateY(46px);
+    transition:opacity .9s var(--ease),transform .9s var(--ease);
+    transition-delay:var(--d,0s);
+}
+
+.rv2.in {
+    opacity:1;
+    transform:none;
+}
+
+.wt span {
+    overflow:hidden;
+    padding:.1em .03em .02em;
+}
+
+.wt i {
+    display:inline-block;
+    font-style:normal;
+    transform:translateY(112%);
+    transition:transform 1s var(--ease);
+}
+
+.wl.in .wt i {
+    transform:none;
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .rv2 {
+        opacity:1;
+        transform:none;
+        transition:none;
+    }
+
+    .wt i {
+        transform:none;
+        transition:none;
+    }
+}

@@ -1,0 +1,96 @@
+/* chuyển trang kiểu cuộn: trang 1 ghim lại, trang 2 mở ra từ tâm */
+
+.story {
+    position:relative;
+    height:540vh;
+}
+
+.stick {
+    position:sticky;
+    top:0;
+    height:100vh;
+    overflow:hidden;
+}
+
+.stick .hero {
+    position:absolute;
+    inset:0;
+    min-height:0;
+}
+
+.stick .intro {
+    position:absolute;
+    inset:0;
+    min-height:0;
+    visibility:hidden;
+}
+
+.anchor {
+    position:absolute;
+    left:0;
+    top:200vh;
+    width:1px;
+    height:1px;
+}
+
+.ring {
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:0;
+    height:0;
+    transform:translate(-50%,-50%);
+    border:6px solid var(--gold);
+    border-radius:50%;
+    pointer-events:none;
+    z-index:5;
+    opacity:0;
+    box-sizing:content-box;
+}
+
+.intro .scene {
+    transform:scale(calc(1 - var(--ip,0)*.22)) translateX(calc(var(--ip,0)*60px));
+}
+
+.intro .mini {
+    opacity:calc(1 - var(--ip,0)*1.4);
+}
+
+@media (max-width:760px) {
+    .story {
+        height:auto;
+    }
+
+    .stick {
+        position:static;
+        height:auto;
+        overflow:visible;
+    }
+
+    .stick .hero {
+        position:relative;
+        inset:auto;
+        min-height:100vh;
+    }
+
+    .stick .intro {
+        position:relative;
+        inset:auto;
+        min-height:100vh;
+        visibility:visible!important;
+        clip-path:none!important;
+    }
+
+    .anchor {
+        top:100vh;
+    }
+
+    .ring {
+        display:none;
+    }
+
+    .intro .scene,.intro .mini {
+        transform:none;
+        opacity:1;
+    }
+}

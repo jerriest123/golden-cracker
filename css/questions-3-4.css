@@ -1,0 +1,292 @@
+/* trang riêng câu 3, 4 + hiệu ứng khi bấm Quay lại */
+
+.sub.red {
+    background:var(--red);
+}
+
+.sub.blue {
+    background:#a9bde0;
+}
+
+.outro {
+    position:fixed;
+    inset:0;
+    z-index:6;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:1.4rem;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .35s;
+}
+
+.outro.play {
+    opacity:1;
+    pointer-events:auto;
+}
+
+.sub.red .outro {
+    background:#ecc466;
+    overflow:hidden;
+}
+
+.sub.blue .outro {
+    background:rgba(169,189,224,.97);
+}
+
+.hands2 {
+    position:relative;
+    width:103vw;
+    aspect-ratio:1050/564;
+    flex:none;
+}
+
+.hands2 img {
+    display:block;
+    width:100%;
+    height:auto;
+}
+
+.hl2,.hr2 {
+    position:absolute;
+    transform-origin:50% 100%;
+}
+
+.hl2 {
+    left:0;
+    top:9.2%;
+    width:48.7%;
+    animation:hl2 2.8s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.hr2 {
+    left:51.6%;
+    top:0;
+    width:48.4%;
+    animation:hr2 2.8s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes hl2 {
+    0% {
+        transform:translateX(-115%);
+    }
+
+    30% {
+        transform:none;
+    }
+
+    40% {
+        transform:translateY(-4%) scale(1.05);
+    }
+
+    50% {
+        transform:none;
+    }
+
+    62% {
+        transform:translateY(-4%) scale(1.05);
+    }
+
+    72%,100% {
+        transform:none;
+    }
+}
+
+@keyframes hr2 {
+    0% {
+        transform:translateX(115%);
+    }
+
+    30% {
+        transform:none;
+    }
+
+    40% {
+        transform:translateY(-4%) scale(1.05);
+    }
+
+    50% {
+        transform:none;
+    }
+
+    62% {
+        transform:translateY(-4%) scale(1.05);
+    }
+
+    72%,100% {
+        transform:none;
+    }
+}
+
+.bk2 {
+    position:absolute;
+    aspect-ratio:1;
+    border-radius:50%;
+    background:rgba(210,238,198,.55);
+    transform:translate(-50%,-50%);
+    animation:bk2 4s ease-in-out infinite alternate;
+}
+
+@keyframes bk2 {
+    to {
+        margin-top:-14px;
+    }
+}
+
+.sp2 {
+    position:absolute;
+    left:50%;
+    top:36%;
+    width:2.4%;
+    aspect-ratio:1;
+    border-radius:50%;
+    background:var(--gold);
+    border:2px solid var(--navy);
+    opacity:0;
+    animation:sp2 2.8s ease-out both;
+}
+
+@keyframes sp2 {
+    0%,29% {
+        opacity:0;
+        transform:translate(-50%,-50%) scale(.3);
+    }
+
+    36% {
+        opacity:1;
+    }
+
+    100% {
+        opacity:0;
+        transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.2);
+    }
+}
+
+@media (max-width:760px) {
+    .hands2 {
+        width:150vw;
+    }
+}
+
+.bows {
+    width:min(90vw,780px);
+    height:auto;
+    overflow:visible;
+}
+
+.rise {
+    animation:rise .8s calc(var(--k)*.12s) cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes rise {
+    from {
+        transform:translateY(160px);
+        opacity:0;
+    }
+
+    to {
+        transform:none;
+        opacity:1;
+    }
+}
+
+.up {
+    transform-origin:70px 172px;
+    animation:bup 3.4s calc(var(--k)*.08s) ease-in-out both;
+}
+
+.hd {
+    transform-origin:70px 90px;
+    animation:bhd 3.4s calc(var(--k)*.08s) ease-in-out both;
+}
+
+.ft {
+    animation:bft 3.4s calc(var(--k)*.08s) ease-in-out both;
+}
+
+.ht {
+    opacity:0;
+    animation:bht 3.4s calc(var(--k)*.08s) ease-in-out both;
+}
+
+@keyframes bup {
+    0%,30% {
+        transform:none;
+    }
+
+    50%,78% {
+        transform:translateY(14px) scaleY(.9);
+    }
+
+    94%,100% {
+        transform:none;
+    }
+}
+
+@keyframes bhd {
+    0%,30% {
+        transform:none;
+    }
+
+    50%,78% {
+        transform:translateY(24px) scaleY(.85);
+    }
+
+    94%,100% {
+        transform:none;
+    }
+}
+
+@keyframes bft {
+    0%,36% {
+        opacity:1;
+    }
+
+    48%,80% {
+        opacity:0;
+    }
+
+    92%,100% {
+        opacity:1;
+    }
+}
+
+@keyframes bht {
+    0%,36% {
+        opacity:0;
+    }
+
+    48%,80% {
+        opacity:1;
+    }
+
+    92%,100% {
+        opacity:0;
+    }
+}
+
+.cap {
+    margin:0;
+    font-weight:800;
+    font-size:clamp(1.4rem,3vw,2.4rem);
+    color:var(--navy);
+    opacity:0;
+    animation:fade 1s 1.2s ease forwards;
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .hl2,.hr2,.sp2,.bk2,.rise,.up,.hd,.ft,.ht {
+        animation:none!important;
+    }
+
+    .spk {
+        opacity:0;
+    }
+
+    .cap {
+        animation:none;
+        opacity:1;
+    }
+}

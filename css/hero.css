@@ -1,0 +1,118 @@
+/* hình minh hoạ ở giữa */
+
+.art-wrap {
+    --aw:min(64vw,115vh);
+    position:absolute;
+    left:calc((100% - var(--aw))/2);
+    top:calc((100% - var(--aw)*9/16)/2);
+    width:var(--aw);
+    aspect-ratio:16/9;
+    z-index:-1;
+}
+
+.art {
+    position:absolute;
+    inset:0;
+    background:url("../images/embedded/hero-background.jpg") center/contain no-repeat;
+    will-change:transform;
+    transform:translate3d(calc(var(--sx)*-22px),calc(var(--sy)*-14px - var(--sp)*60px),0) rotate(calc(var(--sx)*1.4deg)) scale(calc(1 - var(--sp)*.18));
+    opacity:calc(1 - var(--sp)*.7);
+    -webkit-mask-image:radial-gradient(ellipse 60% 58% at 50% 50%,#000 55%,transparent 100%);
+    mask-image:radial-gradient(ellipse 60% 58% at 50% 50%,#000 55%,transparent 100%);
+}
+
+.grid {
+    position:relative;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    grid-template-rows:repeat(4,1fr);
+    min-height:100vh;
+    padding:clamp(14px,1.8vw,28px);
+    padding-right:calc(clamp(14px,1.8vw,28px) + 52px);
+    gap:0 clamp(10px,1.4vw,22px);
+    transform:translate3d(0,calc(var(--sp)*-40px),0);
+    opacity:calc(1 - var(--sp)*.85);
+}
+
+.title {
+    grid-column:1;
+    grid-row:1;
+    align-self:start;
+    transform:translate3d(calc(var(--sx)*8px),calc(var(--sy)*5px),0);
+}
+
+h1 {
+    margin:0;
+    font-weight:800;
+    line-height:1;
+    letter-spacing:-.04em;
+    text-transform:uppercase;
+    color:var(--navy);
+}
+
+.mask {
+    display:block;
+    overflow:hidden;
+    padding:.04em 0 .02em;
+    line-height:.9;
+}
+
+.fit {
+    display:block;
+    white-space:nowrap;
+    width:max-content;
+}
+
+.mask .fit {
+    transform:translateY(110%);
+}
+
+.tag {
+    margin-top:.6rem;
+    font-weight:800;
+    letter-spacing:-.01em;
+    color:var(--navy);
+    opacity:0;
+}
+
+.ready .mask .fit {
+    animation:rise 1s var(--ease) forwards;
+}
+
+.ready .mask:nth-child(2) .fit {
+    animation-delay:.12s;
+}
+
+.ready .tag {
+    animation:fade .8s .55s ease forwards;
+}
+
+@keyframes rise {
+    to {
+        transform:none;
+    }
+}
+
+@keyframes fade {
+    to {
+        opacity:1;
+    }
+}
+
+html {
+    scrollbar-width: thin;
+    scrollbar-color: #8e9ec4 #1b2440;
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1b2440;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #8e9ec4;
+    border-radius: 10px;
+}

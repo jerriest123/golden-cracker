@@ -1,0 +1,109 @@
+/* thẻ kính mờ */
+
+.glass {
+    background:rgba(27,36,64,.42);
+    -webkit-backdrop-filter:blur(14px);
+    backdrop-filter:blur(14px);
+    border:1px solid rgba(255,241,224,.28);
+    color:var(--cream);
+    opacity:0;
+    transform:translateY(24px);
+}
+
+.ready .glass {
+    animation:up .9s .7s var(--ease) forwards;
+}
+
+@keyframes up {
+    to {
+        opacity:1;
+        transform:none;
+    }
+}
+
+.about {
+    grid-column:4;
+    grid-row:2;
+    align-self:center;
+    padding:clamp(12px,1.3vw,20px);
+    font-size:clamp(.74rem,.95vw,.92rem);
+    line-height:1.55;
+    font-weight:600;
+    margin:0;
+}
+
+.contact {
+    grid-column:1/4;
+    grid-row:4;
+    align-self:end;
+    justify-self:start;
+    max-width:min(100%,640px);
+    padding:clamp(12px,1.4vw,22px);
+    font-size:clamp(.76rem,1vw,.95rem);
+    line-height:1.55;
+    font-weight:500;
+}
+
+.contact p {
+    margin:0 0 .8em;
+    padding-bottom:.8em;
+    border-bottom:1px dotted rgba(255,241,224,.6);
+}
+
+.contact .info {
+    margin:0;
+    padding:0;
+    border:0;
+    font-weight:700;
+}
+
+.contact a {
+    color:var(--cream);
+    text-decoration:none;
+    border-bottom:1px solid currentColor;
+}
+
+.scroll {
+    grid-column:4;
+    grid-row:4;
+    align-self:end;
+    justify-self:end;
+    display:flex;
+    align-items:center;
+    gap:.7rem;
+    color:var(--cream);
+    text-decoration:none;
+    font-weight:700;
+    font-size:.8rem;
+    text-transform:uppercase;
+    opacity:0;
+}
+
+.ready .scroll {
+    animation:fade .8s 1s ease forwards;
+}
+
+.scroll b {
+    width:30px;
+    height:30px;
+    border:1.5px dashed var(--cream);
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    animation:bob 1.8s ease-in-out infinite;
+}
+
+.scroll b::after {
+    content:"";
+    width:7px;
+    height:7px;
+    border:solid var(--cream);
+    border-width:0 2px 2px 0;
+    transform:rotate(45deg) translate(-1px,-1px);
+}
+
+@keyframes bob {
+    50% {
+        transform:translateY(6px);
+    }
+}

@@ -1,0 +1,37 @@
+:root {
+    --red:#ef554a;
+    --navy:#1b2440;
+    --cream:#fff1e0;
+    --gold:#ffc83d;
+    --font:"Be Vietnam Pro","Segoe UI",Roboto,Arial,sans-serif;
+    --ease:cubic-bezier(.2,.8,.2,1);
+    --sx:0;
+    --sy:0;
+    --sp:0;
+    box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+}
+
+*,*::before,*::after {
+    box-sizing:inherit;
+}
+
+html {
+    scroll-behavior:smooth;
+}
+
+body {
+    margin:0;
+    background:var(--red);
+    color:var(--cream);
+    font-family:var(--font);
+}
+
+.hero {
+    position:relative;
+    min-height:100vh;
+    overflow:hidden;
+    isolation:isolate;
+    background:var(--red);
+}
